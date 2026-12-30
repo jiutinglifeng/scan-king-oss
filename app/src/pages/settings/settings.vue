@@ -2,7 +2,7 @@
   <view class="page">
     <text class="grp">扫描</text>
     <view class="card item row">
-      <view class="col flex1"><text>用首页标题命名</text><text class="desc">需另备离线标题模型。证件按类型命名</text></view>
+      <view class="col flex1"><text>用首页标题命名</text><text class="desc">仅在本机识别新文档的标题。证件按类型命名</text></view>
       <switch :checked="s.titleOCR" color="#2455c4" @change="e=>set('titleOCR',e.detail.value)" />
     </view>
     <view class="card">
@@ -16,7 +16,7 @@
         <switch :checked="s.dewarp" color="#2f6bff" @change="(e) => set('dewarp', e.detail.value)" />
       </view>
       <view class="item row">
-        <view class="col flex1"><text>低清文字修复</text><text class="desc">需另备离线文字修复模型</text></view>
+        <view class="col flex1"><text>低清文字修复</text><text class="desc">照片分辨率低时，用模型让文字更清楚</text></view>
         <switch :checked="s.textsr" color="#2f6bff" @change="(e) => set('textsr', e.detail.value)" />
       </view>
       <view class="item row">
@@ -89,7 +89,22 @@
         <text class="val">{{ version }}</text>
       </view>
       <view v-if="dev" class="item row tap" @click="testCamera"><text>下次内置取景测速</text></view>
-
+      <view class="item row tap" @click="support=true">
+        <text class="flex1">支持开发者</text><text class="desc">自愿捐助</text>
+        <image class="ico-s" src="/static/icons/right-gray.svg"/>
+      </view>
+      <view v-if="support" class="mask" @click="support=false">
+        <view class="sheet col support" @click.stop>
+          <view class="row"><text class="flex1 sheet-title">支持随手扫描</text><text class="close tap" @click="support=false">关闭</text></view>
+          <text class="desc">所有功能永久免费。捐助完全自愿，不提供额外权益。</text>
+          <view class="row methods">
+            <text v-for="(t,i) in ['微信支付','支付宝']" :key="t" class="btn flex1 tap" :class="i===pay?'btn-primary':'btn-gray'" @click="pay=i">{{ t }}</text>
+          </view>
+          <image :key="code" :src="code" class="code" mode="aspectFit" @click="zoom=!zoom" :class="{zoom}"/>
+          <text class="desc">点码图放大，或保存后在支付应用中识别。请核对收款人。付款需要支付应用联网。</text>
+          <view class="btn btn-primary tap" @click="saveCode">保存收款码到相册</view>
+        </view>
+      </view>
     </view>
     <view style="height: 40px"></view>
   </view>
@@ -104,7 +119,7 @@ import { usage, fmtSize, removeDir } from '../../utils/fs.js';
 export default {
   data() {
     return { s: getSettings(), used: '…', version: (typeof plus !== 'undefined' && plus.runtime && plus.runtime.version) || '1.0.15',
-      taps: 0, dev: false, perf: [], perfAll: false, camera: [], cameraAll: false };
+      support:false, zoom:false, pay:0, taps: 0, dev: false, perf: [], perfAll: false, camera: [], cameraAll: false };
   },
   async onShow() {
     this.s = getSettings();
@@ -115,7 +130,22 @@ export default {
       if (typeof plus !== 'undefined') this.version = plus.runtime.version;
     } catch (e) { /* 预览里没有 */ }
   },
+  computed: {
+    code() { return '/static/support/'+(this.pay?'alipay':'wechat')+'.png'; }
+  },
+  onBackPress() { if (this.support) { this.support=false; return true; } },
   methods: {
+    saveCode() {
+      // #ifdef APP-PLUS
+      uni.saveImageToPhotosAlbum({filePath:'_www'+this.code,
+        success:()=>uni.showToast({title:'已保存到相册'}),
+        fail:()=>uni.showToast({title:'保存失败，可截图后识别',icon:'none'})});
+      // #endif
+      // #ifdef H5
+      const a=document.createElement('a');
+      a.download=this.pay?'alipay.png':'wechat.png'; a.href=this.code; a.click();
+      // #endif
+    },
     filterName,
     testCamera() {
       uni.showActionSheet({ itemList: ['正常描边', '仅取景，不自动拍', '只读像素，不自动拍'],
@@ -157,4 +187,7 @@ export default {
 .item + .item { border-top: 1px solid var(--c-line); }
 .desc { font-size: 12px; color: var(--c-weak); margin-top: 4px; }
 .val { font-size: 14px; color: var(--c-weak); margin-right: 4px; }
+.support{max-height:88vh;overflow-y:auto;gap:14px}
+.support>*{flex-shrink:0}.methods{gap:10px}.close{line-height:44px;color:var(--c-primary)}
+.code{width:58vw;height:58vw;align-self:center}.code.zoom{width:85vw;height:85vw}
 </style>

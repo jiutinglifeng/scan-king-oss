@@ -1,6 +1,19 @@
+<p align="center"><img src="app/scripts/assets/icon.png" width="92" alt="随手扫描图标"></p>
+
 # 随手扫描
 
+[下载 Android 安装包](https://github.com/jiutinglifeng/scan-king-oss/releases/latest) · [构建指南](#构建-android-应用) · [模型与训练](tools/ml/README.md) · [反馈问题](https://github.com/jiutinglifeng/scan-king-oss/issues)
+
 一款用 uni-app 和 OpenCV.js 编写的离线文档扫描应用。可以拍摄或导入照片，调整纸张四角、校正透视、拉直表格、增强文字、拼排证件，并导出图片或多页 PDF。扫描件保存在设备上。
+
+## 用手机扫描
+
+- 拍摄或从相册多选，自动找边，也能手动拖动四角。用双指放大核对文字和纸边。
+- 扫描表格、书页和卡片时，可使用透视拉正、曲面展平或证件拼版。证件可按实际尺寸排在 A4 上。
+- 新建普通文档可从首页识别标题，识别不稳时用日期。证件按类型命名。扫描、处理和导出均可离线完成。
+- 可合并多份文档、调整页面顺序、添加遮挡并导出 PDF。分享前请检查每一页。
+
+安装包在 [GitHub Releases](https://github.com/jiutinglifeng/scan-king-oss/releases) 发布，支持 Android 8.0 及以上。请下载 APK，源码压缩包用于开发。当前提供 Android 版本。
 
 ## 快速运行
 
@@ -43,13 +56,11 @@ mkdir -p keystore
 | `keystore/keystore.properties` | `alias`、`storePassword`、`keyPassword`，别名与证书一致 |
 | `keystore/dcloud.properties` | `appid`、`package`、`appkey` |
 
-构建时会暂时替换 `src/manifest.json` 中的占位 ID。异常中断后提交前检查该文件。安卓构建脚本以 macOS 为验证环境，依赖 Bash 环境中的 `unzip`、`chmod` 等工具。
+也可以通过环境变量 `SCAN_SIGNING_DIR` 指定仓库外的签名目录绝对路径。构建时会暂时替换 `src/manifest.json` 中的占位 ID。异常中断后提交前检查该文件。安卓构建脚本以 macOS 为验证环境，依赖 Bash 环境中的 `unzip`、`chmod` 等工具。
 
-## 可选的离线模型
+## 随包提供的离线模型
 
-默认构建不含模型权重。普通文档使用传统找边、透视拉正和基于直线的校正。标题可手动输入。模型辅助找边、UVDoc 展平、低清文字修复和首页标题识别需另备兼容模型，结果会与启用模型的版本不同。
-
-将有权使用的文件放到 `app/models/`，重新启动预览或构建。准备脚本只复制完整的模型组。输入输出格式、尺寸和预处理须与表中对应模块一致。标题识别和文字修复还需在设置中打开。
+四个 ONNX 模型及标题字典已放在 `app/models/`，共约 33.24 MB。构建时自动复制模型与推理引擎。标题识别和低清文字修复可在设置中关闭。训练方法、模型来源和各自许可见[模型说明](tools/ml/README.md)。
 
 | 用途 | 文件 | `app/src/cv/` 下的接口 |
 | --- | --- | --- |
@@ -65,6 +76,16 @@ mkdir -p keystore
 - `app/src/utils/` 管理本地文件、文档索引和 PDF 生成。
 - `app/scripts/` 准备运行资源并构建 APK。`tools/` 包含合成回归测试。
 
+## 支持开发者
+
+如果随手扫描帮你处理了文件、节省了时间，欢迎请开发者喝杯咖啡。捐助完全自愿，所有功能免费开放。
+
+| 微信支付 | 支付宝 |
+| :---: | :---: |
+| <img src="app/src/static/support/wechat.png" alt="微信收款码" width="210"> | <img src="app/src/static/support/alipay.png" alt="支付宝收款码" width="210"> |
+
+应用内也可打开「设置 → 支持开发者」保存收款码。付款由外部支付应用完成。请在[官方仓库](https://github.com/jiutinglifeng/scan-king-oss)核对收款码，付款前确认收款人。
+
 ## 许可
 
-本项目自有代码使用 [MIT 许可证](LICENSE)。第三方依赖、外部 SDK 和自行提供的模型各有授权条件，见[第三方说明](THIRD_PARTY.md)。请勿在问题报告中上传身份证、个人文档、签名文件或含凭据的日志。
+本项目自有代码使用 [MIT 许可证](LICENSE)。第三方依赖、外部 SDK 和模型权重各有授权条件，见[第三方说明](THIRD_PARTY.md)。请勿在问题报告中上传身份证、个人文档、签名文件或含凭据的日志。

@@ -41,3 +41,17 @@ app/src/cv/available.js
 *.png
 !app/scripts/assets/icon.png
 !app/scripts/assets/splash.png
+!app/models/
+app/models/*
+!app/models/docseg_fp16.onnx
+!app/models/textsr.onnx
+!app/models/uvdoc.onnx
+!app/models/title.onnx
+!app/models/title.json
+!app/src/static/support/
+app/src/static/support/*
+!app/src/static/support/wechat.png
+!app/src/static/support/alipay.png
+vendor-ml/
+__pycache__/
+*.pyc

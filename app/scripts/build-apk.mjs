@@ -23,7 +23,7 @@ import { homedir } from 'node:os';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NATIVE = join(root, 'native-android');
-const KEYSTORE_DIR = join(root, 'keystore');
+const KEYSTORE_DIR = process.env.SCAN_SIGNING_DIR || join(root, 'keystore');
 const RELEASE_DIR = join(root, '../release-app');
 const ANDROID_HOME = process.env.ANDROID_HOME || join(homedir(), 'Library/Android/sdk');
 const JAVA_HOME = process.env.JAVA_HOME || '/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home';

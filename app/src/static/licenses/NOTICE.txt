@@ -1,0 +1,21 @@
+随手扫描 · Scan King
+项目自有代码采用 MIT 许可。见 Scan-King.txt。
+
+UVDoc (Tanguy MAGNE, 2023) — MIT, see UVDoc.txt.
+Converted the 2D grid output of model/best_model.pkl to FP16 ONNX.
+https://github.com/tanguymagne/UVDoc
+
+PP-OCRv4 recognition model — Baidu and/or respective PaddleOCR rights holders.
+RapidOCR ONNX conversion — Copyright (c) 2021 RapidOCR Authors.
+Apache License 2.0, see Apache-2.0.txt.
+The title dictionary is derived from the model metadata.
+https://github.com/RapidAI/RapidOCR
+https://github.com/PaddlePaddle/PaddleOCR
+
+The document detector uses a MobileNetV3 backbone initialized with
+TorchVision weights. See TorchVision.txt for the software license.
+https://github.com/pytorch/vision
+
+OpenCV.js (@techstark/opencv-js) and @dcloudio/uni-app — Apache License 2.0.
+ONNX Runtime Web, Vue and Vue I18n — see their respective license files.
+DCloud native runtime — https://dcloud.io/license/uni-app.html

@@ -11,10 +11,10 @@ const DOCS_KEY = 'sk_docs_v1';
 const SET_KEY = 'sk_settings_v1';
 
 export const DEFAULT_SETTINGS = {
-  titleOCR: false,
+  titleOCR: true,
   filter: 'auto', // 默认滤镜
   dewarp: true, // 曲面展平
-  textsr: false, // 低清文字修复
+  textsr: true, // 低清文字修复
   autoRotate: true, // 自动转正
   paperMatch: true, // 匹配纸张比例
   cameraMode: 'inapp', // 拍照方式：inapp App 内取景（实时描边）；system 系统相机（全分辨率原图）

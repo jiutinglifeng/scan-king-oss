@@ -12,4 +12,4 @@
 
 OpenCV.js 从锁定的 npm 包还原，推理引擎的加载器和 WASM 在准备相应模型时复制。依赖许可请查阅各安装包随附文件及上游项目。
 
-[DCloud Android 离线 SDK](https://nativesupport.dcloud.net.cn/AppDocs/usesdk/android.html) 由构建者自行获取并适用其授权条款。外部模型权重、字典和训练数据不随源码分发。使用 [UVDoc](https://github.com/tanguymagne/UVDoc) 等模型时，需分别核实权重和数据的使用许可。
+[DCloud Android 离线 SDK](https://nativesupport.dcloud.net.cn/AppDocs/usesdk/android.html) 由构建者自行获取并适用其授权条款。随库模型的来源和改动见[模型说明](tools/ml/README.md)，随包声明见[许可目录](app/src/static/licenses/)。外部训练数据、字体和材质不随库分发。收款码用于自愿捐助，不适用代码的 MIT 授权。
