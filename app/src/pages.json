@@ -1,0 +1,46 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationStyle": "custom", "app-plus": { "bounce": "none" } }
+    },
+    {
+      "path": "pages/album/album",
+      "style": { "navigationStyle": "custom", "app-plus": { "bounce": "none", "popGesture": "none" } }
+    },
+    {
+      "path": "pages/camera/camera",
+      "style": { "navigationStyle": "custom", "app-plus": { "bounce": "none", "popGesture": "none" }, "backgroundColor": "#000000" }
+    },
+    {
+      "path": "pages/edit/edit",
+      "style": { "navigationStyle": "custom", "app-plus": { "bounce": "none", "popGesture": "none" }, "backgroundColor": "#15171a" }
+    },
+    {
+      "path": "pages/doc/doc",
+      "style": { "navigationBarTitleText": "文档", "app-plus": { "bounce": "none" } }
+    },
+    {
+      "path": "pages/viewer/viewer",
+      "style": { "navigationStyle": "custom", "backgroundColor": "#000000", "app-plus": { "bounce": "none" } }
+    },
+    {
+      "path": "pages/export/export",
+      "style": { "navigationBarTitleText": "导出与分享", "app-plus": { "bounce": "none" } }
+    },
+    {
+      "path": "pages/idcard/idcard",
+      "style": { "navigationBarTitleText": "证件扫描" }
+    },
+    {
+      "path": "pages/settings/settings",
+      "style": { "navigationBarTitleText": "设置" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f6f8",
+    "app-plus": { "titleNView": { "titleSize": "17px" } }
+  }
+}

@@ -1,0 +1,44 @@
+{
+    "name" : "随手扫描",
+    "appid" : "__UNI__SCANTRY",
+    "description" : "离线文档扫描：拍照或导入图片，转成清晰的扫描件，导出 PDF 和图片",
+    "versionName" : "1.0.15",
+    "versionCode" : 115,
+    "transformPx" : false,
+    "locale" : "zh-Hans",
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "screenOrientation" : [ "portrait-primary" ],
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : false,
+            "autoclose" : true,
+            "delay" : 0
+        },
+        "compatible" : { "ignoreVersion" : true },
+        "modules" : {},
+        "distribute" : {
+            "android" : {
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+                    "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_MEDIA_IMAGES\"/>",
+                    "<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\"/>",
+                    "<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\"/>"
+                ],
+                "minSdkVersion" : 26,
+                "targetSdkVersion" : 35,
+                "abiFilters" : [ "arm64-v8a", "armeabi-v7a" ]
+            },
+            "sdkConfigs" : {}
+        }
+    },
+    "h5" : {
+        "title" : "随手扫描",
+        "router" : { "mode" : "hash" }
+    },
+    "uniStatistics" : { "enable" : false },
+    "vueVersion" : "3"
+}
