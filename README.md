@@ -2,7 +2,7 @@
 
 # 随手扫描
 
-[构建指南](#构建-android-应用) · [模型与训练](tools/ml/README.md) · [反馈问题](https://github.com/jiutinglifeng/scan-king-oss/issues)
+**[下载 Android 安装包](https://github.com/jiutinglifeng/scan-king-oss/releases/latest)** · [构建指南](#构建-android-应用) · [模型与训练](tools/ml/README.md) · [反馈问题](https://github.com/jiutinglifeng/scan-king-oss/issues)
 
 一款用 uni-app 和 OpenCV.js 编写的离线文档扫描应用。可以拍摄或导入照片，调整纸张四角、校正透视、拉直表格、增强文字、拼排证件，并导出图片或多页 PDF。扫描件保存在设备上。
 
@@ -13,7 +13,7 @@
 - 新建普通文档可从首页识别标题，识别不稳时用日期。证件按类型命名。扫描、处理和导出均可离线完成。
 - 可合并多份文档、调整页面顺序、添加遮挡并导出 PDF。分享前请检查每一页。
 
-当前提供 Android 源码和离线模型，支持 Android 8.0 及以上。构建 APK 请按下方说明准备 SDK 和自己的应用身份。
+支持 Android 8.0 及以上。打开下载页后，在附件中选择以 `.apk` 结尾的文件即可安装。安装包已包含离线模型。需要校验文件时，可下载同页的 `SHA256SUMS.txt` 核对 SHA-256。
 
 ## 快速运行
 
